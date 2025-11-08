@@ -1,0 +1,230 @@
+.app {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 40%, #111827 100%);
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem clamp(1rem, 5vw, 3rem);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: 0.02em;
+}
+
+.app-header p {
+  margin: 0;
+  color: #cbd5f5;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.chapter-toggle {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+}
+
+.chapter-toggle h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: #f8fafc;
+  text-transform: uppercase;
+}
+
+.toggle-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.toggle-chip {
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  background: rgba(148, 163, 184, 0.15);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.25);
+}
+
+.toggle-chip:hover {
+  transform: translateY(-2px);
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.toggle-chip.active {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #0f172a;
+  box-shadow: 0 12px 24px rgba(56, 189, 248, 0.35);
+  font-weight: 600;
+}
+
+.empty-state {
+  margin-top: 1rem;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.flashcard-area {
+  display: flex;
+  justify-content: center;
+}
+
+.flashcard,
+.flashcard-placeholder {
+  width: min(650px, 100%);
+  background: rgba(30, 41, 59, 0.9);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 30px 55px rgba(15, 23, 42, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.flashcard-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.flashcard-chapter {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.flashcard-topic {
+  color: #c7d2fe;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.flashcard-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+
+.flashcard-question {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #f8fafc;
+}
+
+.flashcard-answer {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  color: #dbeafe;
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.25s ease;
+}
+
+.flashcard-answer.visible {
+  max-height: 200px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-btn {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  border: none;
+  color: #0f172a;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reveal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.45);
+}
+
+.flashcard-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flashcard-controls button {
+  background: rgba(148, 163, 184, 0.15);
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.3);
+}
+
+.flashcard-controls button:hover {
+  transform: translateY(-2px);
+  background: rgba(56, 189, 248, 0.2);
+}
+
+.flashcard-placeholder {
+  color: #cbd5f5;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+@media (max-width: 760px) {
+  .app {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+
+  .chapter-toggle {
+    padding: 1.5rem;
+  }
+
+  .flashcard,
+  .flashcard-placeholder {
+    padding: 1.5rem;
+  }
+}
